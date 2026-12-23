@@ -118,6 +118,7 @@
     </div>
     <div class="record hidden" id="newRecord">★ 新 纪 录 ★</div>
     <div class="hint">最佳纪录 <span id="bestScore">0</span></div>
+    <button class="btn ghost" id="btnShareScore"></button>
     <button class="btn" id="btnRetry">再来一次</button>
     <button class="btn ghost" id="btnMenu">主菜单</button>
   </div>
@@ -248,6 +249,22 @@
     state = STATE.MENU;
     hide(pauseScreen);
     show(startScreen);
+  });
+
+
+  // ---------- copy share text ----------
+  const btnShareScore = $('btnShareScore');
+  btnShareScore.textContent = "\u590d\u5236\u5206\u4eab\u6587\u6848";
+  btnShareScore.addEventListener('click', function () {
+    const text = "\u6211\u5728 PULSE DODGE \u62ff\u4e86 {score} \u5206\uff0c\u6765\u6311\u6218\u6211\uff1ahttps://zy00820.github.io/pulse-dodge/".replace('{score}', String(Math.floor(game.score)));
+    function fail() { btnShareScore.textContent = 'https://zy00820.github.io/pulse-dodge/'; }
+    function done() {
+      btnShareScore.textContent = "\u5df2\u590d\u5236\uff0c\u53bb\u7c98\u8d34";
+      setTimeout(function () { btnShareScore.textContent = "\u590d\u5236\u5206\u4eab\u6587\u6848"; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fail);
+    } else { fail(); }
   });
 
   // ---------- 音效（WebAudio 现场合成，不需要音频文件）----------
