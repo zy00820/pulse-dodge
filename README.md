@@ -3,6 +3,11 @@
 给你做的第一个 itch.io 项目：一个单文件 HTML5 霓虹闪避小游戏。
 双击 `index.html` 就能玩，不用装任何东西。
 
+> **在线试玩**：<https://zy00820.github.io/pulse-dodge/>
+> 代码仓库：<https://github.com/zy00820/pulse-dodge>
+>
+> itch.io 在国内直连不稳定，所以先挂到 GitHub Pages；同一个仓库后面可以直接被 EdgeOne Pages / 热铁盒等国内托管「导入」，不用再传文件。
+
 ## 包里有什么
 
 | 文件 | 用途 |
